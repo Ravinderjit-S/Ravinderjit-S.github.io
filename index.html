@@ -325,6 +325,25 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
   var form = document.getElementById('msg');
   var btn = document.getElementById('f-send');
   var status = document.getElementById('f-status');
+  function classicPost(data) {
+    var f = document.createElement('form');
+    f.method = 'POST';
+    f.action = form.action.replace('/ajax/', '/');
+    data.set('_next', location.origin + location.pathname + '?sent=1#contact');
+    data.set('_captcha', 'false');
+    data.forEach(function (v, k) {
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = v;
+      f.appendChild(i);
+    });
+    status.textContent = 'Sending…';
+    document.body.appendChild(f);
+    f.submit();
+  }
+  if (/[?&]sent=1/.test(location.search)) {
+    status.textContent = 'Thanks, your message was sent. I\'ll get back to you soon.';
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '#contact');
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = new FormData(form);
@@ -349,6 +368,11 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
       })
       .catch(function (err) {
         var reason = (err && err.message) || '';
+        if (err instanceof TypeError && !/[?&]debug=1/.test(location.search)) {
+          // Network/CORS failure: the AJAX endpoint was unreachable. Fall back to a classic form post.
+          classicPost(data);
+          return;
+        }
         if (window.console) console.warn('Contact form error:', reason);
         status.className = 'status err';
         status.textContent = 'Your message could not be sent. Please try again, or email me at the address below.' +
