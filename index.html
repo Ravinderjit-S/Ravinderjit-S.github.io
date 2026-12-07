@@ -295,14 +295,17 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
   <section class="wrap" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Get in touch</h2>
     <p>I'm open to research collaborations, clinical EEG projects, and conversations about bringing neurotechnology to patients.</p>
-    <form class="msg" id="msg" action="https://formsubmit.co/ajax/ravinderjit_dsingh@outlook.com" method="post">
+    <form class="msg" id="msg" action="https://api.web3forms.com/submit" method="post">
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New message from your website">
+      <input type="hidden" name="from_name" value="ravinderjit-s.github.io">
       <label for="f-email">Your email
         <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
       </label>
       <label for="f-message">Message
         <textarea id="f-message" name="message" required placeholder="What would you like to talk about?"></textarea>
       </label>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" id="f-send">Send message</button>
       <p class="status" id="f-status" role="status"></p>
     </form>
@@ -325,36 +328,19 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
   var form = document.getElementById('msg');
   var btn = document.getElementById('f-send');
   var status = document.getElementById('f-status');
-  function classicPost(data) {
-    var f = document.createElement('form');
-    f.method = 'POST';
-    f.action = form.action.replace('/ajax/', '/');
-    data.set('_next', location.origin + location.pathname + '?sent=1#contact');
-    data.set('_captcha', 'false');
-    data.forEach(function (v, k) {
-      var i = document.createElement('input');
-      i.type = 'hidden'; i.name = k; i.value = v;
-      f.appendChild(i);
-    });
-    status.textContent = 'Sending…';
-    document.body.appendChild(f);
-    f.submit();
-  }
-  if (/[?&]sent=1/.test(location.search)) {
-    status.textContent = 'Thanks, your message was sent. I\'ll get back to you soon.';
-    if (history.replaceState) history.replaceState(null, '', location.pathname + '#contact');
-  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var data = new FormData(form);
-    if (data.get('_honey')) return;
-    data.append('_subject', 'New message from your website');
-    data.append('_template', 'table');
-    data.append('_replyto', data.get('email'));
+    var data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return;
+    delete data.botcheck;
     btn.disabled = true;
     status.className = 'status';
     status.textContent = 'Sending…';
-    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    })
       .then(function (r) {
         return r.text().then(function (t) {
           var j = {};
@@ -368,11 +354,6 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
       })
       .catch(function (err) {
         var reason = (err && err.message) || '';
-        if (err instanceof TypeError && !/[?&]debug=1/.test(location.search)) {
-          // Network/CORS failure: the AJAX endpoint was unreachable. Fall back to a classic form post.
-          classicPost(data);
-          return;
-        }
         if (window.console) console.warn('Contact form error:', reason);
         status.className = 'status err';
         status.textContent = 'Your message could not be sent. Please try again, or email me at the address below.' +
