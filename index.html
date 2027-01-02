@@ -75,10 +75,6 @@ h3 { font-size: 17px; font-weight: 650; margin: 0; line-height: 1.4; }
 p { margin: 0 0 14px; }
 .muted { color: var(--muted); }
 
-.focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 8px; }
-.focus > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
-.focus h3 { margin-bottom: 6px; }
-.focus p { font-size: 15.5px; color: var(--muted); margin: 0; }
 
 .entries { display: grid; gap: 28px; }
 .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; }
@@ -134,8 +130,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
   header.mast { padding-block: 36px 4px; }
   .mast-grid { grid-template-columns: 1fr; gap: 24px; }
   .portrait { width: 132px; order: -1; }
-  .focus { grid-template-columns: 1fr; }
-  .entry, .edu li { grid-template-columns: 1fr; }
+    .entry, .edu li { grid-template-columns: 1fr; }
   dl.skills { grid-template-columns: 1fr; gap: 2px; }
   dl.skills dd { margin-bottom: 8px; }
   .entry .when { padding-top: 0; }
@@ -172,24 +167,6 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
     </div>
 
   </header>
-
-  <section class="wrap" aria-labelledby="focus-h">
-    <h2 id="focus-h">What I work on</h2>
-    <div class="focus">
-      <div>
-        <h3>Neurology</h3>
-        <p>Caring for patients as a neurologist, currently in residency at Mount Sinai.</p>
-      </div>
-      <div>
-        <h3>Neuroscience research</h3>
-        <p>Using EEG and MEG to study the brain and objectively assess neural pathologies.</p>
-      </div>
-      <div>
-        <h3>Entrepreneurship</h3>
-        <p>Turning novel EEG markers into tools that clinicians can use.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap" id="research" aria-labelledby="research-h">
     <h2 id="research-h">Research</h2>
