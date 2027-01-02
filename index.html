@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ravinderjit Singh</title>
-<meta name="description" content="Ravinderjit Singh, MD, PhD. Neurology resident at Mount Sinai working on clinical EEG research and neurotechnology.">
+<meta name="description" content="Ravinderjit Singh, MD, PhD. Neurology resident at Mount Sinai developing AI approaches to clinical EEG and neurological disease prediction.">
 <meta property="og:title" content="Ravinderjit Singh, MD, PhD">
 <meta property="og:description" content="Neurology resident, EEG researcher, and founder.">
 <meta property="og:image" content="https://ravinderjit-s.github.io/assets/rav.jpg">
@@ -75,10 +75,6 @@ h3 { font-size: 17px; font-weight: 650; margin: 0; line-height: 1.4; }
 p { margin: 0 0 14px; }
 .muted { color: var(--muted); }
 
-.focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 8px; }
-.focus > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
-.focus h3 { margin-bottom: 6px; }
-.focus p { font-size: 15.5px; color: var(--muted); margin: 0; }
 
 .entries { display: grid; gap: 28px; }
 .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; }
@@ -101,6 +97,13 @@ ol.pubs .meta { font-size: 15px; color: var(--muted); }
 .edu .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .edu .where { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
 
+h3.sub { font-size: 15px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 34px 0 14px; }
+h3.sub.first { margin-top: 0; }
+ol.pubs.compact { gap: 14px; }
+ol.pubs.compact .ttl { font-weight: 500; }
+dl.skills { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+dl.skills dt { font-weight: 600; }
+dl.skills dd { margin: 0; color: var(--muted); min-width: 0; }
 ul.plain { padding-left: 18px; margin: 0; display: grid; gap: 8px; }
 
 form.msg { display: grid; gap: 14px; margin: 26px 0 22px; max-width: 34em; }
@@ -127,8 +130,9 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
   header.mast { padding-block: 36px 4px; }
   .mast-grid { grid-template-columns: 1fr; gap: 24px; }
   .portrait { width: 132px; order: -1; }
-  .focus { grid-template-columns: 1fr; }
-  .entry, .edu li { grid-template-columns: 1fr; }
+    .entry, .edu li { grid-template-columns: 1fr; }
+  dl.skills { grid-template-columns: 1fr; gap: 2px; }
+  dl.skills dd { margin-bottom: 8px; }
   .entry .when { padding-top: 0; }
 }
 </style>
@@ -136,10 +140,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
 <nav class="top" aria-label="Sections">
   <div class="wrap">
     <a class="home" href="#top">Ravinderjit Singh</a>
+    <a href="#clinical">Clinical</a>
     <a href="#research">Research</a>
     <a href="#ventures">Ventures</a>
     <a href="#publications">Publications</a>
-    <a href="#background">Background</a>
+    <a href="#presentations">Talks</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#background">Education</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -150,7 +157,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
       <div>
         <p class="eyebrow">MD, PhD · Neurology resident · New York City</p>
         <h1>Ravinderjit Singh</h1>
-        <p class="lede">I'm a neurology resident on the research track at the Icahn School of Medicine at Mount Sinai. I study the brain with scalp recordings like EEG and MEG, and I want to bring new EEG markers into the clinic to improve patient care.</p>
+        <p class="lede">I'm a physician-scientist and neurology resident on the research track at the Icahn School of Medicine at Mount Sinai. Trained in medicine and biomedical engineering, I develop and evaluate AI approaches that use clinical EEG to predict neurological disease. I want to bring new EEG markers into the clinic to improve patient care.</p>
         <ul class="links">
           <li><a href="https://scholar.google.com/citations?user=hijUaJIAAAAJ&amp;hl=en">Google Scholar</a></li>
           <li><a href="https://www.linkedin.com/in/ravinderjit-singh-md-phd-87a113b4/">LinkedIn</a></li>
@@ -162,22 +169,12 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
 
   </header>
 
-  <section class="wrap" aria-labelledby="focus-h">
-    <h2 id="focus-h">What I work on</h2>
-    <div class="focus">
-      <div>
-        <h3>Neurology</h3>
-        <p>Caring for patients as a neurologist, currently in residency at Mount Sinai.</p>
-      </div>
-      <div>
-        <h3>Neuroscience research</h3>
-        <p>Using EEG and MEG to study the brain and objectively assess neural pathologies.</p>
-      </div>
-      <div>
-        <h3>Entrepreneurship</h3>
-        <p>Turning novel EEG markers into tools that clinicians can use.</p>
-      </div>
-    </div>
+  <section class="wrap" id="clinical" aria-labelledby="clin-h">
+    <h2 id="clin-h">Clinical training</h2>
+    <ul class="edu">
+      <li><h3>Neurology Residency, Research Track</h3><span class="when">2024 – 2028</span><span class="where">Icahn School of Medicine at Mount Sinai, New York, NY · Neurology residency with a concurrent research program in clinical EEG and AI for epilepsy</span></li>
+      <li><h3>M.D., Medical Scientist Training Program</h3><span class="when">2016 – 2024</span><span class="where">Indiana University School of Medicine, Indianapolis, IN · Physician-scientist (MD/PhD) track, with a PhD in Biomedical Engineering at Purdue University completed during the program</span></li>
+    </ul>
   </section>
 
   <section class="wrap" id="research" aria-labelledby="research-h">
@@ -188,7 +185,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
         <span class="when">2024 – present</span>
         <span class="where">Clinical Neuro-Informatics Center, Mount Sinai · PI: Benjamin Kummer</span>
         <div class="body">
-          <p>I extracted Mount Sinai's entire clinical EEG archive and linked it to the health system's clinical data warehouse (MS-AIR, in the OMOP common data model). I'm now using this combined dataset to develop fundamental representations of EEG, including deep learning and tensor-based approaches, that can predict epilepsy from an EEG read as "normal."</p>
+          <p>I built the Mount Sinai EEG Database (MSEED), a research-ready resource of more than 150,000 clinical EEG records from over 60,000 patients, linked to the health system's clinical data warehouse (MS-AIR, in the OMOP common data model). With it, I develop and evaluate EEG representation-learning approaches, including foundation models, deep learning, and tensor-based methods, to find biomarkers of epilepsy risk and predict treatment response, even from an EEG read as "normal."</p>
         </div>
       </article>
       <article class="entry">
@@ -196,8 +193,8 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
         <span class="when">2018 – 2022</span>
         <span class="where">Systems Neuroscience of Auditory Perception Lab, Purdue · PI: Hari Bharadwaj</span>
         <div class="body">
-          <p>I studied how the auditory system tracks sound over time, using perceptual testing, EEG, and single-unit recordings. My work focused on temporal processing, auditory binding, and processing differences in neuropsychiatric populations such as autism.</p>
-          <span class="tag">NIH T32 DC016853 · 2 years</span>
+          <p>I studied how the auditory system tracks sound over time, using perceptual testing, EEG, and single-unit recordings. I developed system-identification methods to characterize neural temporal processing, and my work focused on temporal processing, auditory binding, and processing differences in neuropsychiatric populations such as autism.</p>
+          <span class="tag">NIH T32 DC016853, Interdisciplinary Training Program in Auditory Neuroscience · 2 years</span>
         </div>
       </article>
       <article class="entry">
@@ -206,7 +203,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
         <span class="where">DeWeerth Group, Georgia Tech · PI: Stephen P. DeWeerth</span>
         <div class="body">
           <p>Through computational simulations, I developed a black-box optimization approach to automate and improve how DBS devices are programmed.</p>
-          <span class="tag">NIH Computational Neuroscience Training Grant</span>
+          <span class="tag">NIH Computational Neuroscience Training Grant (5R90DA033462)</span>
         </div>
       </article>
     </div>
@@ -216,12 +213,12 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
     <h2 id="ventures-h">Ventures</h2>
     <div class="entries">
       <article class="entry">
-        <h3>ParkOut · Co-founder &amp; CEO</h3>
+        <h3><a href="https://www.facebook.com/parkoutapp/">ParkOut</a> · Co-founder &amp; CEO</h3>
         <span class="when">2021 – 2023</span>
         <span class="where">Indianapolis, IN</span>
         <div class="body">
           <p>A peer-to-peer marketplace for event parking, like Airbnb for parking spots. Building it taught me what it takes to start and sustain a company, and I built much of the product: a Flutter mobile app, marketplace payments, and a Firebase cloud back end.</p>
-          <span class="tag">4th place, Purdue Burton D. Morgan Business Model Competition · $7,500</span>
+          <span class="tag"><a href="https://www.purdue.edu/newsroom/releases/2021/Q2/burton-d.-morgan-business-model-competition-awards-over-100,000-to-purdue-student-startups.html">4th place, Purdue Burton D. Morgan Business Model Competition · $7,500</a></span>
         </div>
       </article>
       <article class="entry">
@@ -230,66 +227,108 @@ footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-block: 22p
         <span class="where">Georgia Tech</span>
         <div class="body">
           <p>A wearable that classifies squat form. We worked out where to place inertial sensors and which features matter, then trained a neural network to label form as good or bad.</p>
-          <span class="tag">Best Overall Idea to Prototype Award, 2015</span>
-        </div>
-      </article>
-      <article class="entry">
-        <h3>CI Hackathon · Team lead</h3>
-        <span class="when">2021</span>
-        <span class="where">Worldwide cochlear implant hackathon</span>
-        <div class="body">
-          <p>Led a two-person team that placed third worldwide with a method to improve cochlear implant sound processing.</p>
-          <span class="tag"><a href="https://cihackathon.com/docs/first_hackathon">3rd place · $1,000 prize</a></span>
+          <span class="tag">Idea to Prototype and InVenture Prototype awards · $1,000</span>
         </div>
       </article>
     </div>
   </section>
 
   <section class="wrap" id="publications" aria-labelledby="pubs-h">
-    <h2 id="pubs-h">Selected publications</h2>
+    <h2 id="pubs-h">Publications</h2>
     <ol class="pubs">
+      <li>
+        <div class="ttl"><a href="https://doi.org/10.1101/2024.08.11.607503">Efficient modular system identification provides a high-resolution assay of temporal processing and reveals the multilevel effects of attention along the human auditory pathway</a></div>
+        <div class="meta"><span class="me">Singh R</span>, Bharadwaj H. <em>PLOS Computational Biology</em>, provisionally accepted (2026). Link is to the preprint.</div>
+      </li>
+      <li>
+        <div class="ttl"><a href="https://doi.org/10.3390/s26196343">A pilot study of the feasibility of in-ear EEG for long-term temporal lobe brain wave monitoring</a></div>
+        <div class="meta">Chan AHW, Emadi RC, Lin A, Schroeder MJ, <span class="me">Singh R</span>, Shaik R, George MC, Gomberg J, Eka O, Kavanagh T, Yoo JYJ, Jen JC, Tajer A, Singh A, Serruya M, Bhowmik AK, Parvaz MA. <em>Sensors</em> 26(19), 6343 (2026).</div>
+      </li>
       <li>
         <div class="ttl"><a href="https://doi.org/10.1038/s42003-023-05361-5">Cortical temporal integration can account for limits of temporal perception: investigations in the binaural system</a></div>
         <div class="meta"><span class="me">Singh R</span>, Bharadwaj H. <em>Communications Biology</em> 6, 981 (2023).</div>
       </li>
       <li>
-        <div class="ttl"><a href="https://doi.org/10.1101/2024.08.11.607503">Efficient modular system identification provides a high-resolution assay of temporal processing and reveals the multilevel effects of attention along the human auditory pathway</a></div>
-        <div class="meta"><span class="me">Singh R</span>, Bharadwaj H. <em>bioRxiv</em> preprint (2024).</div>
-      </li>
-      <li>
-        <div class="ttl">Cortical signatures of auditory object binding in children with autism spectrum disorder are anomalous in concordance with behavior and diagnosis</div>
-        <div class="meta">Bharadwaj H, Mamashli F, Khan S, <span class="me">Singh R</span>, et al. <em>PLoS Biology</em> 20(2), e3001541 (2022).</div>
+        <div class="ttl">A multi-channel EEG mini-cap can improve reliability for recording brainstem responses in chinchillas</div>
+        <div class="meta">Ginsberg H, <span class="me">Singh R</span>, Bharadwaj H, Heinz MG. <em>Journal of Neuroscience Methods</em>, 109954 (2023).</div>
       </li>
       <li>
         <div class="ttl">Web-based psychoacoustics: hearing screening, infrastructure, and validation</div>
-        <div class="meta">Mok BA, Viswanathan V, Borjigin A, <span class="me">Singh R</span>, Kafi H, Bharadwaj HM. <em>Behavior Research Methods</em> (2023).</div>
+        <div class="meta">Mok BA, Viswanathan V, Borjigin A, <span class="me">Singh R</span>, Kafi H, Bharadwaj HM. <em>Behavior Research Methods</em>, 1–16 (2023).</div>
       </li>
       <li>
-        <div class="ttl">A multi-channel EEG mini-cap can improve reliability for recording brainstem responses in chinchillas</div>
-        <div class="meta">Ginsberg H, <span class="me">Singh R</span>, Bharadwaj H, Heinz MG. <em>Journal of Neuroscience Methods</em> (2023).</div>
+        <div class="ttl">Cortical signatures of auditory object binding in children with autism spectrum disorder are anomalous in concordance with behavior and diagnosis</div>
+        <div class="meta">Bharadwaj H, Mamashli F, Khan S, <span class="me">Singh R</span>, Joseph RM, Losh A, Pawlyszyn S, McGuiggan NM, Graham S, Hämäläinen MS, Kenet T. <em>PLoS Biology</em> 20(2), e3001541 (2022).</div>
       </li>
     </ol>
-    <p class="muted" style="margin-top:18px">Recent talks include early EEG biomarkers of post-traumatic epilepsy (Congress of Neurological Surgeons, 2024) and EEG features that separate drug-resistant, well-controlled, and non-epileptic patients (American Epilepsy Society, 2025). Full list on <a href="https://scholar.google.com/citations?user=hijUaJIAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+
+    <h3 class="sub">Theses</h3>
+    <ol class="pubs">
+      <li>
+        <div class="ttl">Auditory tracking and scene analysis: perceptual timescales and neural correlates</div>
+        <div class="meta"><span class="me">Singh R</span>. Doctoral dissertation, Purdue University (2022).</div>
+      </li>
+      <li>
+        <div class="ttl">The closed-loop optimization of deep brain stimulation programming</div>
+        <div class="meta"><span class="me">Singh R</span>. Undergraduate thesis, Georgia Institute of Technology (2016).</div>
+      </li>
+    </ol>
+    <p class="muted" style="margin-top:18px">Citations and preprints are also on <a href="https://scholar.google.com/citations?user=hijUaJIAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  </section>
+
+  <section class="wrap" id="presentations" aria-labelledby="talks-h">
+    <h2 id="talks-h">Recent presentations</h2>
+    <ol class="pubs compact">
+      <li>
+        <div class="ttl">EEG-derived features differentiate well-controlled, drug-resistant, and non-epileptic individuals</div>
+        <div class="meta"><span class="me">Singh R</span>, Fields M, Kummer B. Poster, American Epilepsy Society, Atlanta, GA, Dec 2025.</div>
+      </li>
+      <li>
+        <div class="ttl">Early electroencephalography biomarkers of cortical dysfunction to predict long-term risk of post-traumatic epilepsy</div>
+        <div class="meta"><span class="me">Singh R</span>, Pease M, Castellano J, Blackwell M, Booth A, Laing J, Kazi F, Mao G, Bradbury JL, Abramovici S. Oral presentation, Congress of Neurological Surgeons, Houston, TX, Oct 2024.</div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="honors" aria-labelledby="honors-h">
+    <h2 id="honors-h">Honors and funding</h2>
+    <ul class="edu">
+      <li><h3><a href="https://cihackathon.com/docs/first_hackathon">Cochlear Implant Hackathon, 3rd place</a></h3><span class="when">2021</span><span class="where">Team lead of a two-person team (Team Binding Hack) in a worldwide hackathon to improve cochlear implant processing · $1,000 prize and a chance to implement the algorithms with the other winners</span></li>
+      <li><h3>Purdue Burton D. Morgan Business Model Competition, 4th place</h3><span class="when">2021</span><span class="where">ParkOut · $7,500</span></li>
+      <li><h3>Graduate Student Organization Grant</h3><span class="when">2019 – 2021</span><span class="where">Raised for the Auditory Neuroscience Association at Purdue · $750</span></li>
+      <li><h3>NIH T32 Interdisciplinary Training Program in Auditory Neuroscience</h3><span class="when">PhD</span><span class="where">T32DC016853 · two years of PhD funding</span></li>
+      <li><h3>Best Overall Idea to Prototype Award</h3><span class="when">2015</span><span class="where">Best prototype among participating undergraduate teams at Georgia Tech, for Lumbar Lookout</span></li>
+      <li><h3>NIH Computational Neuroscience Training Grant</h3><span class="when">2014 – 2016</span><span class="where">5R90DA033462 · $10,000 undergraduate research salary and $1,500 for conference travel</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="teaching" aria-labelledby="teach-h">
+    <h2 id="teach-h">Teaching and service</h2>
+    <ul class="edu">
+      <li><h3>Member, IT Safety and Regulatory Committee</h3><span class="when">2025 – 2026</span><span class="where">Mount Sinai Health System · Changes to Epic and health-system IT infrastructure</span></li>
+      <li><h3>Vice President, Student Interest Group in Neurology</h3><span class="when">2023 – 2024</span><span class="where">Indiana University School of Medicine · Organized events on clinical, research, and entrepreneurial work in neurology, including a talk by the CEO of Zeto</span></li>
+      <li><h3>Teaching assistant, BME 511: Biomedical Signal Processing</h3><span class="when">2020 – 2021</span><span class="where">Purdue University · Led office hours and taught the course's pattern classification module (<a href="https://github.com/Ravinderjit-S/Teaching/tree/main/Classification">materials</a>), with exceptional student ratings</span></li>
+      <li><h3>Founder and President, Auditory Neuroscience Association</h3><span class="when">2019 – 2021</span><span class="where">Purdue University · Brought together auditory neuroscience researchers across campus and raised its funding</span></li>
+      <li><h3>Professional Development Officer, BME Graduate Student Association</h3><span class="when">2019 – 2020</span><span class="where">Purdue University · Ran sessions where graduate students got advice from alumni in industry and academia</span></li>
+      <li><h3>Teaching assistant, ECE 2031: Digital Design Lab</h3><span class="when">2014</span><span class="where">Georgia Tech · Helped students build basic digital circuits and verify that they worked</span></li>
+    </ul>
   </section>
 
   <section class="wrap" id="background" aria-labelledby="bg-h">
-    <h2 id="bg-h">Background</h2>
+    <h2 id="bg-h">Education</h2>
     <ul class="edu">
-      <li><h3>Neurology Residency, Research Track</h3><span class="when">2024 – 2028</span><span class="where">Icahn School of Medicine at Mount Sinai</span></li>
-      <li><h3>M.D., Medical Scientist Training Program</h3><span class="when">2016 – 2024</span><span class="where">Indiana University School of Medicine</span></li>
-      <li><h3>Ph.D., Biomedical Engineering</h3><span class="when">2018 – 2022</span><span class="where">Purdue University · Thesis on sensory processing via EEG</span></li>
-      <li><h3>Applied Management Principles (mini-MBA)</h3><span class="when">2021</span><span class="where">Purdue Krannert School of Management</span></li>
-      <li><h3>B.S., Electrical Engineering, minor in BME</h3><span class="when">2013 – 2016</span><span class="where">Georgia Institute of Technology</span></li>
+      <li><h3>Ph.D., Biomedical Engineering</h3><span class="when">2018 – 2022</span><span class="where">Purdue University, West Lafayette, IN · Thesis on sensory processing via EEG</span></li>
+      <li><h3><a href="https://business.purdue.edu/executive/professional-development/amp/">Applied Management Principles Program (mini-MBA)</a></h3><span class="when">2021</span><span class="where">Purdue Krannert School of Management</span></li>
+      <li><h3>B.S., Electrical Engineering, minor in Biomedical Engineering</h3><span class="when">2013 – 2016</span><span class="where">Georgia Institute of Technology, Atlanta, GA</span></li>
+      <li><h3>Undergraduate coursework</h3><span class="when">2011 – 2013</span><span class="where">Mississippi State University, Starkville, MS</span></li>
     </ul>
 
-    <h3 style="margin-top:34px; margin-bottom:10px">Teaching and leadership</h3>
-    <ul class="plain">
-      <li>Taught the pattern classification module of BME 511, Biomedical Signal Processing, at Purdue (<a href="https://github.com/Ravinderjit-S/Teaching/tree/main/Classification">materials</a>).</li>
-      <li>Founded and led the Auditory Neuroscience Association at Purdue.</li>
-      <li>Vice President, Student Interest Group in Neurology at IU School of Medicine.</li>
-      <li>Member, IT Safety and Regulatory Committee at Mount Sinai.</li>
-    </ul>
-    <p class="muted" style="margin-top:18px">Tools I use: Python, MATLAB, MNE, machine learning, signal processing, Flutter and Dart, Google Cloud, Claude, Codex.</p>
+    <h3 class="sub">Skills</h3>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, MATLAB, SQL, Dart, C++</dd>
+      <dt>Tools</dt><dd>NumPy, SciPy, scikit-learn, MNE, Git, Jupyter, Linux, HPC, Google Cloud (Firebase), Flutter, Claude, Codex</dd>
+      <dt>Areas</dt><dd>Clinical medicine, neurology, epilepsy, EEG and MEG, signal processing, machine learning, representation learning, foundation models, LLMs, statistical modeling, model evaluation</dd>
+    </dl>
   </section>
 
   <section class="wrap" id="contact" aria-labelledby="contact-h">
